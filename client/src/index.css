@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --color-paper: #f4f8fd;
+  --color-ink: #0a2547;
+  --color-brand: #00428a;
+  --color-mute: #52647d;
+  --color-line: #d8e6f5;
+  --color-accent: #90caf9;
+}
+
+body { @apply bg-paper text-ink font-sans antialiased; }
+
+@utility card { @apply rounded-3xl border border-line bg-white p-5 sm:p-6; }
+@utility btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40; }
+@utility input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-ink; }
+@utility label { @apply mb-1.5 block text-sm font-bold; }
+@utility chip { @apply cursor-pointer rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold hover:border-ink; }
+
+@layer components {
+  .btn-primary { @apply btn bg-brand text-white hover:bg-ink; }
+  .btn-accent { @apply btn bg-accent text-ink hover:brightness-95; }
+  .btn-ghost { @apply btn border border-line bg-white hover:border-ink; }
+}
+
+.chip.chip-on { @apply border-brand bg-brand text-white; }
+
+input[type='range'] { @apply w-full accent-ink; }
+:focus-visible { @apply outline-2 outline-offset-2 outline-ink; }
