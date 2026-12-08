@@ -89,7 +89,7 @@ export default function VideoCompressor({ inbox }) {
         {status && (
           <div className="card" aria-live="polite">
             <p className="text-sm font-bold">{status} {progress > 0 && `${progress}%`}</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-line"><div className="h-full bg-brand transition-all" style={{ width: `${progress}%` }} /></div>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-line"><div className="h-full bg-brand dark:bg-accent transition-all" style={{ width: `${progress}%` }} /></div>
             <button type="button" className="btn-ghost mt-4" onClick={cancel}>Cancel</button>
           </div>
         )}

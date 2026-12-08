@@ -33,7 +33,7 @@ export default function Contact() {
         <div className="card mt-8">
           <h2 className="mb-4 text-lg font-extrabold">Reach us directly</h2>
           <ContactDetails />
-          <div className="mt-5"><SocialLinks className="border-line text-brand" /></div>
+          <div className="mt-5"><SocialLinks className="border-line text-brand dark:text-accent" /></div>
         </div>
       </div>
       <form onSubmit={submit} className="card space-y-4">

@@ -17,7 +17,7 @@ export function SocialLinks({ className = '' }) {
     <ul className="flex flex-wrap gap-2">
       {SOCIALS.map(([name, Icon, href]) => (
         <li key={name}>
-          <a href={href} {...external} aria-label={name} title={name} className={`grid size-10 place-items-center rounded-full border transition hover:bg-accent hover:text-ink ${className}`}><Icon aria-hidden /></a>
+          <a href={href} {...external} aria-label={name} title={name} className={`grid size-10 place-items-center rounded-full border transition hover:bg-accent hover:text-brand ${className}`}><Icon aria-hidden /></a>
         </li>
       ))}
     </ul>

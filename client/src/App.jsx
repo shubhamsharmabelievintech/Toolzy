@@ -1,11 +1,13 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { Footer, Header } from './components/Layout.jsx'
+import ToolActions from './components/ToolActions.jsx'
+import { addRecent, loadList, saveList, toggleFavourite } from './lib/finder.js'
 import Home from './pages/Home.jsx'
 import Contact from './pages/Contact.jsx'
 import { About, Faq, Privacy } from './pages/Info.jsx'
 import ImageBatch from './tools/ImageBatch.jsx'
 import ImageEditor from './tools/ImageEditor.jsx'
-import { TOOLS } from './tools/registry.js'
+import { CALCULATORS, FITNESS, TOOLS, TOOL_CATEGORIES, categoryOf } from './tools/registry.js'
 
 // The PDF and video libraries are large, so load them only when needed.
 const PdfTools = lazy(() => import('./tools/PdfTools.jsx'))
@@ -13,6 +15,10 @@ const VideoCompressor = lazy(() => import('./tools/VideoCompressor.jsx'))
 const PassportMaker = lazy(() => import('./tools/PassportMaker.jsx'))
 const BackgroundRemover = lazy(() => import('./tools/BackgroundRemover.jsx'))
 const QrGenerator = lazy(() => import('./tools/QrGenerator.jsx'))
+const InvoiceGenerator = lazy(() => import('./tools/InvoiceGenerator.jsx'))
+const IdCardLayout = lazy(() => import('./tools/IdCardLayout.jsx'))
+const Calculator = lazy(() => import('./tools/Calculators.jsx'))
+const FitnessCalculator = lazy(() => import('./tools/FitnessCalculators.jsx'))
 
 const VIEWS = {
   compress: (props) => <ImageBatch mode="compress" {...props} />,
@@ -23,6 +29,10 @@ const VIEWS = {
   passport: PassportMaker,
   bgremove: BackgroundRemover,
   qr: QrGenerator,
+  invoice: InvoiceGenerator,
+  idcard: IdCardLayout,
+  ...Object.fromEntries(CALCULATORS.tools.map(({ id }) => [id, () => <Calculator kind={id} />])),
+  ...Object.fromEntries(FITNESS.tools.map(({ id }) => [id, () => <FitnessCalculator kind={id} />])),
 }
 
 const PAGES = { about: About, faq: Faq, privacy: Privacy, contact: Contact }
@@ -33,6 +43,11 @@ export default function App() {
   const [route, setRoute] = useState(readRoute)
   const [visited, setVisited] = useState([])
   const [inbox, setInbox] = useState({})
+  const [favourites, setFavourites] = useState(() => loadList('favourites'))
+  const [recent, setRecent] = useState(() => loadList('recent'))
+
+  useEffect(() => saveList('favourites', favourites), [favourites])
+  useEffect(() => saveList('recent', recent), [recent])
 
   useEffect(() => {
     const change = () => {
@@ -47,7 +62,10 @@ export default function App() {
 
   // Opened tools stay mounted, so switching tabs does not lose your work.
   useEffect(() => {
-    if (tool) setVisited((old) => (old.includes(tool.id) ? old : [...old, tool.id]))
+    if (tool) {
+      setVisited((old) => (old.includes(tool.id) ? old : [...old, tool.id]))
+      setRecent((old) => addRecent(old, tool.id))
+    }
     document.title = tool ? `${tool.name} — BelievInTech Tools` : 'BelievInTech Tools — Private image, PDF and video tools'
   }, [tool])
 
@@ -73,13 +91,26 @@ export default function App() {
     <div className="flex min-h-screen flex-col">
       <Header route={route} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4">
-        {!tool && (Page ? <Page /> : <Home onSend={send} />)}
+        {!tool && (Page ? <Page /> : <Home onSend={send} favourites={favourites} recent={recent} onClearRecent={() => setRecent([])} />)}
         {tool && (
           <div className="pt-10">
-            <nav aria-label="Tools" className="flex flex-wrap gap-2">
-              {TOOLS.map((t) => <a key={t.id} href={`#/tools/${t.id}`} className={`chip ${t.id === tool.id ? 'chip-on' : ''}`}>{t.name}</a>)}
+            {!TOOL_CATEGORIES.includes(categoryOf(tool.id)) ? (
+              <p className="border-b border-line pb-2 text-sm font-extrabold">{categoryOf(tool.id).name}</p>
+            ) : (
+              <nav aria-label="Tool categories" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-line">
+                {TOOL_CATEGORIES.map((c) => {
+                  const on = c.id === categoryOf(tool.id).id
+                  return <a key={c.id} href={`#/tools/${c.tools[0].id}`} aria-current={on ? 'true' : undefined} className={`-mb-px border-b-2 pb-2 text-sm font-extrabold ${on ? 'border-brand dark:border-accent' : 'border-transparent text-mute hover:text-ink'}`}>{c.name}</a>
+                })}
+              </nav>
+            )}
+            <nav aria-label="Tools in this category" className="mt-4 flex flex-wrap gap-2">
+              {categoryOf(tool.id).tools.map((t) => <a key={t.id} href={`#/tools/${t.id}`} aria-current={t.id === tool.id ? 'page' : undefined} className={`chip ${t.id === tool.id ? 'chip-on' : ''}`}>{t.name}</a>)}
             </nav>
-            <h1 className="mt-8 text-3xl font-extrabold tracking-tight sm:text-4xl">{tool.name}</h1>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{tool.name}</h1>
+              <ToolActions tool={tool} favourite={favourites.includes(tool.id)} onFavourite={() => setFavourites((old) => toggleFavourite(old, tool.id))} />
+            </div>
             <p className="mb-6 mt-2 text-mute">{tool.text} <span className="font-bold text-ink">{tool.accepts ? 'Your files stay on your device.' : 'What you type stays on your device.'}</span></p>
           </div>
         )}

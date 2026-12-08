@@ -3,8 +3,9 @@ import { FiDownload, FiUploadCloud, FiX } from 'react-icons/fi'
 import { download, downloadZip } from '../lib/files.js'
 import { formatBytes, savedPercent } from '../lib/format.js'
 
-export function DropZone({ onFiles, accept, multiple = true, title = 'Drop files here', hint }) {
+export function DropZone({ onFiles, accept, multiple = true, title = 'Drop files here', hint, noPaste = false }) {
   const input = useRef(null)
+  const zone = useRef(null)
   const [over, setOver] = useState(false)
 
   const take = (list) => {
@@ -12,12 +13,28 @@ export function DropZone({ onFiles, accept, multiple = true, title = 'Drop files
     if (files.length) onFiles(multiple ? files : files.slice(0, 1))
   }
 
+  // Ctrl+V sends a copied image or file to the first drop zone on screen.
+  useEffect(() => {
+    const paste = (e) => {
+      const files = [...(e.clipboardData?.files ?? [])]
+      const typing = e.target.closest?.('input, textarea')
+      const hidden = !zone.current?.offsetParent || document.querySelector('dialog[open]')
+      if (e.defaultPrevented || noPaste || hidden || !files.length || (typing && e.clipboardData.getData('text'))) return
+      e.preventDefault()
+      // Screenshots are all called "image.png", so give them separate names.
+      take(files.map((file, i) => (file.name === 'image.png' ? new File([file], `pasted-${Date.now()}-${i}.png`, { type: file.type }) : file)))
+    }
+    window.addEventListener('paste', paste)
+    return () => window.removeEventListener('paste', paste)
+  })
+
   return (
     <div
+      ref={zone}
       onDragOver={(e) => { e.preventDefault(); setOver(true) }}
       onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files) }}
-      className={`rounded-3xl border-2 border-dashed p-8 text-center transition ${over ? 'border-brand bg-accent/30' : 'border-brand/30 bg-white'}`}
+      className={`rounded-3xl border-2 border-dashed p-8 text-center transition ${over ? 'border-brand bg-accent/30 dark:border-accent' : 'border-brand/30 bg-surface'}`}
     >
       <FiUploadCloud className="mx-auto text-3xl" aria-hidden />
       <p className="mt-3 text-lg font-extrabold">{title}</p>
@@ -32,7 +49,7 @@ export function FileList({ files, onRemove, onMove }) {
   return (
     <ul className="space-y-2">
       {files.map((file, i) => (
-        <li key={`${file.name}-${i}`} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-2.5 text-sm">
+        <li key={`${file.name}-${i}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm">
           <span className="min-w-0 flex-1 truncate font-semibold">{file.name}</span>
           <span className="text-mute">{formatBytes(file.size)}</span>
           {onMove && (
@@ -80,7 +97,7 @@ export function Results({ results, current, onSend, zipName = 'files.zip' }) {
               <p className="truncate text-sm font-bold">{file.name}</p>
               <p className="text-sm text-mute">
                 {before ? `${formatBytes(before)} → ` : ''}{formatBytes(file.size)}
-                {before > file.size && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">{savedPercent(before, file.size)}% smaller</span>}
+                {before > file.size && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-brand">{savedPercent(before, file.size)}% smaller</span>}
                 {before > 0 && file.size > before && <span className="ml-2 text-xs font-bold text-amber-700">larger than original</span>}
               </p>
             </div>

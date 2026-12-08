@@ -25,12 +25,12 @@ export function About() {
         {STATS.map(([value, name]) => (
           <div key={name} className="card flex flex-col-reverse text-center">
             <dt className="text-sm text-mute">{name}</dt>
-            <dd className="text-2xl font-extrabold text-brand">{value}</dd>
+            <dd className="text-2xl font-extrabold text-brand dark:text-accent">{value}</dd>
           </div>
         ))}
       </dl>
       <Block title="Our idea">Your computer and phone are powerful enough to handle everyday file work. So the tools run on your device, and your documents and photos stay private.</Block>
-      <Block title="What you get">An image compressor with exact size targets, an image converter, an image editor, a PDF toolkit, a video compressor, a passport photo and signature maker, a background remover and a QR code generator, all in one place.</Block>
+      <Block title="What you get">An image compressor with exact size targets, an image converter, an image editor, a PDF toolkit, a video compressor, a passport photo and signature maker, a background remover, a QR code generator, a GST invoice maker, an ID card print layout, everyday calculators and fitness calculators, all in one place.</Block>
       <Block title="What we promise">No forced signup, no watermark on your files, and honest messages when something is not supported.</Block>
       <section className="card">
         <h2 className="mb-4 text-xl font-extrabold">What we build</h2>
@@ -38,7 +38,7 @@ export function About() {
       </section>
       <section className="card">
         <h2 className="mb-4 text-xl font-extrabold">Follow us</h2>
-        <SocialLinks className="border-line text-brand" />
+        <SocialLinks className="border-line text-brand dark:text-accent" />
       </section>
       <div className="flex flex-wrap gap-3">
         <a href="#/contact" className="btn-primary">Talk to us</a>
@@ -50,6 +50,8 @@ export function About() {
 
 const FAQS = [
   ['Are my files uploaded anywhere?', 'No. Compression, conversion and editing all happen in your browser.'],
+  ['Can I paste a screenshot?', 'Yes. Open an image tool, or the home page, and press Ctrl+V (Cmd+V on a Mac).'],
+  ['How do I find a tool quickly?', 'Press Ctrl+K or the search button at the top. You can also star a tool to keep it on the home page.'],
   ['Is it free?', 'Yes. There is no signup and no watermark.'],
   ['How do I get a photo under a certain size?', 'Open the Image Compressor, choose "Target size" and enter the limit in KB. The photo may be scaled down to fit.'],
   ['Why is video compression slow?', 'It runs on your own processor. A lower resolution and shorter clips finish much faster.'],
@@ -76,6 +78,8 @@ export function Privacy() {
   return (
     <Page title="Privacy" intro="What stays on your device, and what we store.">
       <Block title="Your files">Files you open in the tools are processed in your browser and are not sent to our server.</Block>
+      <Block title="Invoice maker">Your business details, logo, signature and last invoice number are saved in your browser so you do not have to type them again. Customer details and items are not saved. Use "Clear saved details" to remove them, especially on a shared computer.</Block>
+      <Block title="Saved in your browser">Your theme, favourite tools and recently used tools are remembered on your device only.</Block>
       <Block title="Usage counter">When a task finishes, we add one to a counter for that tool. No file, file name or personal detail is included.</Block>
       <Block title="Contact form">If you write to us, we store your name, email, subject and message so we can reply. You can ask us to delete them through the same form.</Block>
       <Block title="Server logs">Like most websites, our server and hosting provider may process your IP address to deliver pages and block abuse.</Block>
