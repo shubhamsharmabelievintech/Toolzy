@@ -9,6 +9,9 @@ const dist = fileURLToPath(new URL('../client/dist', import.meta.url))
 export function createApp() {
   const app = express()
 
+  // Render sits behind a proxy. Without this, every visitor shares one rate limit.
+  if (process.env.RENDER) app.set('trust proxy', 1)
+
   // The tools need WebAssembly, web workers and blob: URLs.
   app.use(
     helmet({

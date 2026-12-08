@@ -21,6 +21,13 @@ Copy `server/.env.example` to `server/.env` to set `PORT` and `MONGODB_URI`.
 
 Contact messages are saved in the `messages` collection of the database.
 
+## Deploy on Render
+
+1. Create a free MongoDB Atlas cluster and copy its connection string. Put the database name `believintech-tools` before the `?`.
+2. In Atlas, under Network Access, allow the addresses Render connects from.
+3. In Render choose New > Blueprint and pick this repository. `render.yaml` holds the settings.
+4. Paste the connection string as `MONGODB_URI` when Render asks. Never commit it.
+
 ## Test
 
     npm test

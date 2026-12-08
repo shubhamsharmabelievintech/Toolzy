@@ -1,0 +1,19 @@
+# Render reads this file when the repo is added as a Blueprint.
+services:
+  - type: web
+    name: believintech-tools
+    runtime: node
+    plan: free
+    region: singapore
+    # Vite and Tailwind are dev dependencies, and the build needs them.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Typed in the Render dashboard. Never write it in this file.
+      - key: MONGODB_URI
+        sync: false
