@@ -17,6 +17,9 @@ const BackgroundRemover = lazy(() => import('./tools/BackgroundRemover.jsx'))
 const QrGenerator = lazy(() => import('./tools/QrGenerator.jsx'))
 const InvoiceGenerator = lazy(() => import('./tools/InvoiceGenerator.jsx'))
 const IdCardLayout = lazy(() => import('./tools/IdCardLayout.jsx'))
+const CertificateMaker = lazy(() => import('./tools/CertificateMaker.jsx'))
+const BiodataMaker = lazy(() => import('./tools/BiodataMaker.jsx'))
+const InvitationMaker = lazy(() => import('./tools/InvitationMaker.jsx'))
 const Calculator = lazy(() => import('./tools/Calculators.jsx'))
 const FitnessCalculator = lazy(() => import('./tools/FitnessCalculators.jsx'))
 
@@ -31,6 +34,9 @@ const VIEWS = {
   qr: QrGenerator,
   invoice: InvoiceGenerator,
   idcard: IdCardLayout,
+  certificate: CertificateMaker,
+  biodata: BiodataMaker,
+  invitation: InvitationMaker,
   ...Object.fromEntries(CALCULATORS.tools.map(({ id }) => [id, () => <Calculator kind={id} />])),
   ...Object.fromEntries(FITNESS.tools.map(({ id }) => [id, () => <FitnessCalculator kind={id} />])),
 }

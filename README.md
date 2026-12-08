@@ -1,6 +1,6 @@
 # BelievInTech Tools
 
-Image compressor, image converter, image editor, PDF toolkit, video compressor, passport photo and signature maker, background remover, QR code generator, GST invoice maker, ID card print layout and calculators (GST, EMI, SIP, age, percentage, discount, units) and fitness calculators (BMI, ideal weight, body fat, waist to height, BMR, daily calories, macros, water, calories burned, heart rate, one rep max, running pace) (MERN).
+Image compressor, image converter, image editor, PDF toolkit, video compressor, passport photo and signature maker, background remover, QR code generator, GST invoice maker, single and bulk certificate maker, marriage biodata maker, invitation card maker, ID card print layout and calculators (GST, EMI, SIP, age, percentage, discount, units) and fitness calculators (BMI, ideal weight, body fat, waist to height, BMR, daily calories, macros, water, calories burned, heart rate, one rep max, running pace) (MERN).
 
 Files are processed in the browser. The server only stores contact messages and an anonymous per-tool counter.
 

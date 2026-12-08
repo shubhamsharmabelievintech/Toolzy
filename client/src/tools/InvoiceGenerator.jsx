@@ -6,7 +6,9 @@ import { ErrorNote } from '../components/ui.jsx'
 import { STATES, isGstin, money, nextNumber, totals } from '../lib/invoice.js'
 import { PAGE, drawInvoice } from '../lib/invoiceDraw.js'
 import { QR_PAYLOADS } from '../lib/qr.js'
-import { canvasToBlob, loadBitmap, toCanvas } from '../lib/image.js'
+import { canvasToBlob } from '../lib/image.js'
+import { loadImage } from '../lib/imageData.js'
+import ImagePicker from '../components/ImagePicker.jsx'
 import { download, track } from '../lib/files.js'
 
 const STORE = 'believintech-invoice'
@@ -22,24 +24,6 @@ function loadSaved() {
     return {}
   }
 }
-
-// Logos are shrunk before saving, so they fit in browser storage.
-async function toDataUrl(file) {
-  const bitmap = await loadBitmap(file)
-  const scale = Math.min(1, 600 / Math.max(bitmap.width, bitmap.height))
-  const url = toCanvas(bitmap, bitmap.width * scale, bitmap.height * scale).toDataURL('image/png')
-  bitmap.close()
-  return url
-}
-
-const loadImage = (src) =>
-  new Promise((resolve) => {
-    if (!src) return resolve(null)
-    const image = new Image()
-    image.onload = () => resolve(image)
-    image.onerror = () => resolve(null)
-    image.src = src
-  })
 
 function Field({ label, value, onChange, as: Tag = 'input', className = '', ...props }) {
   return (
@@ -77,36 +61,6 @@ function PartyFields({ party, set }) {
         {party.gstin && !isGstin(party.gstin) && <p className="mt-1 text-xs text-amber-700">This does not look like a complete GSTIN.</p>}
       </div>
       <StateSelect value={party.state} onChange={(state) => set({ state })} />
-    </div>
-  )
-}
-
-function ImagePicker({ label, value, onPick, onClear, onError }) {
-  return (
-    <div className="text-xs font-bold">
-      {label}
-      <div className="mt-1 flex items-center gap-3">
-        {value && <img src={value} alt={`${label} preview`} className="h-12 max-w-32 rounded border border-line bg-white object-contain p-1" />}
-        <label className="btn-ghost">
-          {value ? 'Change' : 'Upload'}
-          <input
-            type="file"
-            accept="image/*"
-            className="sr-only"
-            onChange={async (e) => {
-              const file = e.target.files[0]
-              e.target.value = ''
-              if (!file) return
-              try {
-                onPick(await toDataUrl(file))
-              } catch (err) {
-                onError(err.message)
-              }
-            }}
-          />
-        </label>
-        {value && <button type="button" className="cursor-pointer text-red-600" onClick={onClear}>Remove</button>}
-      </div>
     </div>
   )
 }

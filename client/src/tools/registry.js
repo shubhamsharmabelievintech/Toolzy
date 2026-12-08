@@ -1,4 +1,4 @@
-import { FiActivity, FiAward, FiBarChart2, FiCoffee, FiDroplet, FiHeart, FiMaximize2, FiPieChart, FiTarget, FiWatch, FiWind, FiZap, FiCalendar, FiCreditCard, FiCrop, FiHome, FiPercent, FiRefreshCw, FiTag, FiTrendingUp, FiDivideCircle, FiFileText, FiFilm, FiGrid, FiMinimize2, FiRepeat, FiScissors, FiShoppingBag, FiUser } from 'react-icons/fi'
+import { FiGift, FiUsers, FiStar, FiActivity, FiAward, FiBarChart2, FiCoffee, FiDroplet, FiHeart, FiMaximize2, FiPieChart, FiTarget, FiWatch, FiWind, FiZap, FiCalendar, FiCreditCard, FiCrop, FiHome, FiPercent, FiRefreshCw, FiTag, FiTrendingUp, FiDivideCircle, FiFileText, FiFilm, FiGrid, FiMinimize2, FiRepeat, FiScissors, FiShoppingBag, FiUser } from 'react-icons/fi'
 
 export const TOOLS = [
   { id: 'compress', name: 'Image Compressor', icon: FiMinimize2, tag: 'Hit an exact size', text: 'Shrink photos by quality, or set a limit like 50 KB for online forms.', accepts: 'image' },
@@ -10,6 +10,9 @@ export const TOOLS = [
   { id: 'bgremove', name: 'Background Remover', icon: FiScissors, tag: 'AI on your device', text: 'Cut out the background of a portrait, or fill it with a colour.', accepts: 'image' },
   { id: 'qr', name: 'QR Code Generator', icon: FiGrid, tag: 'Link · UPI · Wi-Fi', text: 'Create QR codes for links, WhatsApp, UPI payments and Wi-Fi.', accepts: null },
   { id: 'invoice', name: 'GST Invoice Maker', icon: FiShoppingBag, tag: 'Your logo · PDF', text: 'Make a bill with your business logo, GST calculation and PDF download.', accepts: null },
+  { id: 'certificate', name: 'Certificate Maker', icon: FiStar, tag: 'Single or bulk', text: 'Certificates with your logo and signatures, for one person or a whole list.', accepts: null },
+  { id: 'biodata', name: 'Marriage Biodata', icon: FiUsers, tag: 'Hindi · English', text: 'A beautiful wedding biodata with your photo, in eight designs.', accepts: null },
+  { id: 'invitation', name: 'Invitation Maker', icon: FiGift, tag: 'Wedding · Birthday', text: 'Invitation cards for weddings, engagements, birthdays and other programmes.', accepts: null },
   { id: 'idcard', name: 'ID Card Print', icon: FiCreditCard, tag: 'Front + back on A4', text: 'Put both sides of an ID card on one A4 page at real size.', accepts: 'image' },
   { id: 'gst', name: 'GST Calculator', icon: FiPercent, tag: 'Add or remove tax', text: 'Add or remove GST and see the CGST, SGST or IGST split.', accepts: null },
   { id: 'emi', name: 'EMI Calculator', icon: FiHome, tag: 'Loans', text: 'Monthly loan instalment, total interest and a yearly breakup.', accepts: null },
@@ -35,9 +38,9 @@ export const TOOLS = [
 // The menu, home page and tool tabs are all built from these groups.
 const GROUPS = [
   ['image', 'Image', ['compress', 'convert', 'edit', 'bgremove']],
-  ['documents', 'PDF & Documents', ['pdf', 'passport', 'idcard']],
+  ['documents', 'PDF & Documents', ['pdf', 'invitation', 'biodata', 'passport', 'idcard']],
   ['video', 'Video', ['video']],
-  ['business', 'Business', ['invoice', 'qr']],
+  ['business', 'Business', ['invoice', 'certificate', 'qr']],
   ['calculators', 'Calculators', ['gst', 'emi', 'sip', 'age', 'percentage', 'discount', 'units']],
   ['fitness', 'Fitness', ['bmi', 'idealweight', 'bodyfat', 'waist', 'bmr', 'calories', 'macros', 'water', 'burned', 'heartrate', 'onerm', 'pace']],
 ]

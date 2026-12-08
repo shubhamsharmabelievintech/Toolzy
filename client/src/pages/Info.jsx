@@ -30,7 +30,7 @@ export function About() {
         ))}
       </dl>
       <Block title="Our idea">Your computer and phone are powerful enough to handle everyday file work. So the tools run on your device, and your documents and photos stay private.</Block>
-      <Block title="What you get">An image compressor with exact size targets, an image converter, an image editor, a PDF toolkit, a video compressor, a passport photo and signature maker, a background remover, a QR code generator, a GST invoice maker, an ID card print layout, everyday calculators and fitness calculators, all in one place.</Block>
+      <Block title="What you get">An image compressor with exact size targets, an image converter, an image editor, a PDF toolkit, a video compressor, a passport photo and signature maker, a background remover, a QR code generator, a GST invoice maker, a certificate maker, a marriage biodata maker, an invitation card maker, an ID card print layout, everyday calculators and fitness calculators, all in one place.</Block>
       <Block title="What we promise">No forced signup, no watermark on your files, and honest messages when something is not supported.</Block>
       <section className="card">
         <h2 className="mb-4 text-xl font-extrabold">What we build</h2>
@@ -78,6 +78,9 @@ export function Privacy() {
   return (
     <Page title="Privacy" intro="What stays on your device, and what we store.">
       <Block title="Your files">Files you open in the tools are processed in your browser and are not sent to our server.</Block>
+      <Block title="Marriage biodata">The details and photos you add are saved in your browser so the form is not lost. They are not sent to us. Use "Clear all details" to remove them, especially on a shared computer.</Block>
+      <Block title="Invitation maker">The details and photos of your invitation are saved in your browser so the card is not lost. They are not sent to us. Use "Clear all details" to remove them.</Block>
+      <Block title="Certificate maker">Your certificate design, logo, stamp, signer names and signatures are saved in your browser so you can reuse them. The names of the people receiving certificates are not saved. Use "Clear saved design" to remove them, especially on a shared computer.</Block>
       <Block title="Invoice maker">Your business details, logo, signature and last invoice number are saved in your browser so you do not have to type them again. Customer details and items are not saved. Use "Clear saved details" to remove them, especially on a shared computer.</Block>
       <Block title="Saved in your browser">Your theme, favourite tools and recently used tools are remembered on your device only.</Block>
       <Block title="Usage counter">When a task finishes, we add one to a counter for that tool. No file, file name or personal detail is included.</Block>

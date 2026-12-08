@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit'
 import Message from '../models/Message.js'
 import ToolStat from '../models/ToolStat.js'
 
-const TOOLS = ['compress', 'convert', 'edit', 'pdf', 'video', 'passport', 'bgremove', 'qr', 'invoice', 'idcard']
+const TOOLS = ['compress', 'convert', 'edit', 'pdf', 'video', 'passport', 'bgremove', 'qr', 'invoice', 'idcard', 'certificate', 'biodata', 'invitation']
 
 const router = Router()
 const limiter = (limit) => rateLimit({ windowMs: 15 * 60 * 1000, limit, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many requests. Please try again later.' } })
