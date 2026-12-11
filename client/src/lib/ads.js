@@ -5,6 +5,8 @@
 export const ADS = {
   // A dummy ad for BelievInTech until a real one is sold.
   billboard: { shape: 'billboard', image: '/ads/believintech-big.svg', mobileImage: '/ads/believintech-big-mobile.svg', link: 'https://believintech.com/' },
+  // In the middle of the home page.
+  middle: { shape: 'billboard', image: '/ads/cde-wide.svg', mobileImage: '/ads/cde-mobile.svg', link: 'https://coredigitalexpansion.com/' },
   // The slimmer banner on tool pages, so the tool stays near the top.
   header: { shape: 'banner', image: '/ads/believintech-wide.svg', mobileImage: '/ads/believintech-mobile.svg', link: 'https://believintech.com/' },
   footer: { shape: 'banner', image: '/ads/boxrox-wide.svg', mobileImage: '/ads/boxrox-mobile.svg', link: 'https://www.boxrox.com/' },

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FiArrowRight, FiArrowUpRight, FiCheckCircle, FiDownload, FiLink, FiLock, FiMousePointer, FiSliders, FiTarget, FiUploadCloud } from 'react-icons/fi'
 import { DropZone, ErrorNote } from '../components/ui.jsx'
+import AdSlot from '../components/AdSlot.jsx'
 import { Services } from '../components/Company.jsx'
 import { CALCULATORS, FITNESS, TOOLS, TOOL_CATEGORIES, kindOf } from '../tools/registry.js'
 
@@ -223,6 +224,8 @@ export default function Home({ onSend, favourites, recent, onClearRecent }) {
           </div>
         ))}
       </section>
+
+      <AdSlot id="middle" className="mt-20" />
 
       <section className="mt-24" aria-labelledby="calc-heading">
         <SectionTitle id="calc-heading" eyebrow="Quick maths" title="Calculators">Answers for money, dates and units as you type.</SectionTitle>
