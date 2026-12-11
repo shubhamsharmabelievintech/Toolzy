@@ -7,7 +7,7 @@ export const ADS = {
   billboard: { shape: 'billboard', image: '/ads/believintech-big.svg', mobileImage: '/ads/believintech-big-mobile.svg', link: 'https://believintech.com/' },
   // The slimmer banner on tool pages, so the tool stays near the top.
   header: { shape: 'banner', image: '/ads/believintech-wide.svg', mobileImage: '/ads/believintech-mobile.svg', link: 'https://believintech.com/' },
-  footer: { shape: 'banner', image: '/ads/suitefinder-wide.svg', mobileImage: '/ads/suitefinder-mobile.svg', link: 'https://www.suitefinder.net/' },
+  footer: { shape: 'banner', image: '/ads/boxrox-wide.svg', mobileImage: '/ads/boxrox-mobile.svg', link: 'https://www.boxrox.com/' },
   // Square ads for the scroll popup, which then stays small at the bottom left.
   squareOne: { shape: 'square', image: '/ads/bulwark.svg', link: 'https://bulwarkcapital.in/' },
   squareTwo: { shape: 'square', image: '/ads/vrexpert.svg', link: 'https://vr-expert.com/' },
