@@ -43,7 +43,9 @@ export default function AdSlot({ id, className = '' }) {
   const { shape, image, mobileImage, link } = ADS[id]
   if (!image && !import.meta.env.DEV) return null
   const { desktop, mobile } = SIZES[shape]
-  const frame = shape === 'billboard'
+  const frame = shape === 'strip'
+    ? 'mx-auto aspect-[300/160] w-full max-w-[300px] sm:max-w-[970px] sm:aspect-[970/120]'
+    : shape === 'billboard'
     ? 'mx-auto aspect-[300/250] w-full max-w-[300px] sm:max-w-[970px] sm:aspect-[970/250]'
     : 'mx-auto h-[100px] w-full max-w-[320px] sm:h-auto sm:max-w-[970px] sm:aspect-[970/90]'
 
@@ -51,7 +53,7 @@ export default function AdSlot({ id, className = '' }) {
     <aside aria-label="Advertisement" className={className}>
       <p className="mb-1 text-center text-[10px] font-bold uppercase tracking-widest text-mute">Advertisement</p>
       {image ? (
-        <a href={link} target="_blank" rel="sponsored noopener noreferrer" className={`block overflow-hidden rounded-2xl ${frame}`}>
+        <a href={link} target="_blank" rel="sponsored noopener noreferrer" className={`block overflow-hidden ${shape === 'strip' ? '' : 'rounded-2xl'} ${frame}`}>
           <picture>
             {mobileImage && <source media="(max-width: 639px)" srcSet={mobileImage} />}
             <img src={image} alt="Sponsored" className="size-full object-cover" />

@@ -6,7 +6,7 @@ export const ADS = {
   // A dummy ad for BelievInTech until a real one is sold.
   billboard: { shape: 'billboard', image: '/ads/believintech-big.svg', mobileImage: '/ads/believintech-big-mobile.svg', link: 'https://believintech.com/' },
   // In the middle of the home page.
-  middle: { shape: 'billboard', image: '/ads/cde-wide.svg', mobileImage: '/ads/cde-mobile.svg', link: 'https://coredigitalexpansion.com/' },
+  middle: { shape: 'strip', image: '/ads/cde-wide.svg', mobileImage: '/ads/cde-mobile.svg', link: 'https://coredigitalexpansion.com/' },
   // The slimmer banner on tool pages, so the tool stays near the top.
   header: { shape: 'banner', image: '/ads/believintech-wide.svg', mobileImage: '/ads/believintech-mobile.svg', link: 'https://believintech.com/' },
   footer: { shape: 'banner', image: '/ads/boxrox-wide.svg', mobileImage: '/ads/boxrox-mobile.svg', link: 'https://www.boxrox.com/' },
@@ -16,4 +16,4 @@ export const ADS = {
 }
 
 // The sizes to design each picture in, as width x height in pixels.
-export const SIZES = { banner: { desktop: [970, 90], mobile: [320, 100] }, square: { desktop: [320, 320] }, billboard: { desktop: [970, 250], mobile: [300, 250] } }
+export const SIZES = { banner: { desktop: [970, 90], mobile: [320, 100] }, square: { desktop: [320, 320] }, billboard: { desktop: [970, 250], mobile: [300, 250] }, strip: { desktop: [970, 120], mobile: [300, 160] } }

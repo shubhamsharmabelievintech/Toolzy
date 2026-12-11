@@ -225,7 +225,10 @@ export default function Home({ onSend, favourites, recent, onClearRecent }) {
         ))}
       </section>
 
-      <AdSlot id="middle" className="mt-20" />
+      {/* A grey band across the whole screen. The shadow widens it without adding a scrollbar. */}
+      <div className="mt-20 border-y border-line bg-line/50 py-8 shadow-[0_0_0_100vmax_color-mix(in_srgb,var(--color-line)_50%,transparent)] [clip-path:inset(0_-100vmax)]">
+        <AdSlot id="middle" />
+      </div>
 
       <section className="mt-24" aria-labelledby="calc-heading">
         <SectionTitle id="calc-heading" eyebrow="Quick maths" title="Calculators">Answers for money, dates and units as you type.</SectionTitle>

@@ -1,16 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" width="300" height="250"><style>text{font-family:'Segoe UI',Arial,sans-serif}
-.s{opacity:0;animation:show 12s linear infinite}
-.s0{opacity:1;animation-delay:-.5s}
-.s1{animation-delay:3.5s}
-.s2{animation-delay:7.5s}
-@keyframes show{0%{opacity:0;transform:translateY(14px)}4%,31%{opacity:1;transform:translateY(0)}33.3%,100%{opacity:0;transform:translateY(-14px)}}
-.float{animation:float 2.2s ease-in-out infinite alternate}
-.late{animation-delay:-1.1s}
-@keyframes float{0%{transform:translateY(5px)}100%{transform:translateY(-6px)}}
-.line{stroke-dasharray:420;animation:draw 3.5s ease-in-out infinite}
-@keyframes draw{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f66c9"/><stop offset=".55" stop-color="#5b8fe0"/><stop offset="1" stop-color="#b4b6f4"/></linearGradient></defs>
-<rect width="300" height="250" fill="url(#g)"/>
-<circle cx="280" cy="20" r="110" fill="#fff" opacity=".12"/><rect x="15" y="20" width="270" height="42" rx="10" fill="#fff"/><text x="29" y="51" font-size="29" font-weight="900" fill="#111" letter-spacing="1">CDE</text><rect x="107" y="29" width="1.5" height="24" fill="#c9c9c9"/><text x="119" y="46" font-size="13.5" font-weight="700" fill="#111">Core Digital Expansion</text><g class="s s0"><text x="20" y="106" font-size="22" font-weight="800" fill="#fff">The Marketing</text><text x="20" y="134" font-size="22" font-weight="800" fill="#fff">Powerhouse for Growth</text></g><g class="s s1"><text x="20" y="106" font-size="22" font-weight="800" fill="#fff">Search and social</text><text x="20" y="134" font-size="22" font-weight="800" fill="#fff">ads that convert</text></g><g class="s s2"><text x="20" y="106" font-size="22" font-weight="800" fill="#fff">Marketing, data</text><text x="20" y="134" font-size="22" font-weight="800" fill="#fff">and creative</text></g><text x="20" y="164" font-size="12" font-weight="600" fill="#fff">Search Ads · Paid Social · Retention · CRO</text><rect x="20" y="182" width="260" height="36" rx="18" fill="#fff"/><text x="150" y="205.04" font-size="14" font-weight="800" fill="#111" text-anchor="middle">Let&#8217;s Connect →</text><text x="150" y="238" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">coredigitalexpansion.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="300" height="160"><style>text{font-family:'Segoe UI',Arial,sans-serif}
+.line{stroke-dasharray:260;animation:draw 3.5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:260}60%,100%{stroke-dashoffset:0}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.p1{animation-delay:.8s}.p2{animation-delay:1.6s}
+@keyframes pulse{0%,60%,100%{stroke-width:1.8}30%{stroke-width:4}}
+.shine{animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,50%{transform:translateX(-160px)}100%{transform:translateX(430px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.shine{display:none}}</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f66c9"/><stop offset="1" stop-color="#b4b6f4"/></linearGradient></defs>
+<rect width="300" height="160" fill="#0a1026"/>
+<path d="M240 0H300V160H214Z" fill="url(#g)" opacity=".55"/><text x="18" y="42" font-size="30" font-weight="900" fill="#fff">CDE</text><text x="90" y="37" font-size="9.5" font-weight="700" fill="#8fb4ff">CORE DIGITAL EXPANSION</text><text x="18" y="72" font-size="18" font-weight="800" fill="#fff">THE MARKETING</text><text x="18" y="96" font-size="21" font-weight="900" fill="#8fb4ff">POWERHOUSE</text><rect x="18" y="112" width="264" height="34" rx="3" fill="#8fb4ff"/><text x="150" y="134" font-size="14" font-weight="900" fill="#0a1026" text-anchor="middle">LET&#8217;S CONNECT</text>
+<polygon class="shine" points="40,0 80,0 40,160 0,160" fill="#fff" opacity=".07"/>
 </svg>
