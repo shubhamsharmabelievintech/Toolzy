@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 90" width="970" height="90"><style>
+text{font-family:'Segoe UI',Arial,sans-serif}
+.s{opacity:0;animation:show 9s linear infinite}
+.s0{opacity:1}
+.s1{animation-delay:3s}
+.s2{animation-delay:6s}
+@keyframes show{0%{opacity:0;transform:translateY(10px)}4%,30%{opacity:1;transform:translateY(0)}33.3%,100%{opacity:0;transform:translateY(-10px)}}
+.shine{animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-160px)}100%{transform:translateX(1100px)}}
+@media (prefers-reduced-motion:reduce){.s,.shine{animation:none}.shine{display:none}}
+</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#001f45"/><stop offset=".6" stop-color="#00428a"/><stop offset="1" stop-color="#0a63b8"/></linearGradient></defs>
+<rect width="970" height="90" fill="url(#g)"/>
+<circle cx="930" cy="0" r="81" fill="#90caf9" opacity=".18"/>
+<text x="32" y="42" font-size="28" font-weight="800" fill="#fff">Believ<tspan fill="#90caf9">InTech</tspan></text><text x="32" y="68" font-size="13" fill="#cfe3fb">believintech.com</text><g class="s s0"><text x="270" y="42" font-size="23" font-weight="700" fill="#fff">Need a website or a mobile app?</text><text x="270" y="68" font-size="14" fill="#cfe3fb">Web development · Mobile apps · E-commerce</text><rect x="786" y="25" width="152" height="40" rx="20" fill="#90caf9"/><text x="862" y="50.4" text-anchor="middle" font-size="15" font-weight="700" fill="#00428a">Visit website</text></g><g class="s s1"><text x="270" y="42" font-size="23" font-weight="700" fill="#fff">100+ projects. 30+ happy clients.</text><text x="270" y="68" font-size="14" fill="#cfe3fb">Web design · API development · WordPress</text><rect x="786" y="25" width="152" height="40" rx="20" fill="#90caf9"/><text x="862" y="50.4" text-anchor="middle" font-size="15" font-weight="700" fill="#00428a">See our work</text></g><g class="s s2"><text x="270" y="42" font-size="23" font-weight="700" fill="#fff">Grow your business online</text><text x="270" y="68" font-size="14" fill="#cfe3fb">Digital marketing · Call +91 96438 86273</text><rect x="786" y="25" width="152" height="40" rx="20" fill="#90caf9"/><text x="862" y="50.4" text-anchor="middle" font-size="15" font-weight="700" fill="#00428a">Contact us</text></g>
+<polygon class="shine" points="40,0 90,0 40,90 -10,90" fill="#fff" opacity=".08"/>
+</svg>

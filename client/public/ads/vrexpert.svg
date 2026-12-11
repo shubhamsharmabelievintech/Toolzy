@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><style>text{font-family:'Segoe UI',Arial,sans-serif}
+.s{opacity:0;animation:show 9s linear infinite}
+.s0{opacity:1;animation-delay:-.5s}
+.s1{animation-delay:2.5s}
+.s2{animation-delay:5.5s}
+@keyframes show{0%{opacity:0;transform:translateX(24px)}4%,31%{opacity:1;transform:translateX(0)}33.3%,100%{opacity:0;transform:translateX(-24px)}}
+.shine{animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,50%{transform:translateX(-120px)}100%{transform:translateX(420px)}}
+.float{animation:float 1.2s ease-in-out infinite alternate}
+@keyframes float{0%{transform:translateY(6px)}100%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.shine{display:none}}</style>
+<rect width="320" height="320" fill="#fff8f4"/><circle cx="300" cy="20" r="110" fill="#ffe8dd"/>
+<text x="28" y="46" font-size="22" font-weight="800" fill="#1c2230">VR <tspan fill="#ff7a45">Expert</tspan></text>
+<g class="float"><rect x="202" y="218" width="96" height="56" rx="24" fill="#1c2230"/><rect x="212" y="230" width="76" height="26" rx="13" fill="#ff7a45"/><circle cx="235" cy="243" r="7" fill="#fff"/><circle cx="265" cy="243" r="7" fill="#fff"/></g>
+<g class="s s0"><text x="28" y="108" font-size="30" font-weight="800" fill="#1c2230">Enterprise XR,</text><text x="28" y="144" font-size="30" font-weight="800" fill="#ff7a45">expertly delivered</text><text x="28" y="180" font-size="14" font-weight="400" fill="#555">Your global XR hardware partner</text><rect x="28" y="248" width="156" height="44" rx="22" fill="#ff7a45"/><text x="106" y="276" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Book a demo</text></g><g class="s s1"><text x="28" y="108" font-size="30" font-weight="800" fill="#1c2230">VR headsets</text><text x="28" y="144" font-size="30" font-weight="800" fill="#ff7a45">for business</text><text x="28" y="180" font-size="14" font-weight="400" fill="#555">Expert advice before you buy</text><rect x="28" y="248" width="156" height="44" rx="22" fill="#ff7a45"/><text x="106" y="276" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Get advice</text></g><g class="s s2"><text x="28" y="108" font-size="30" font-weight="800" fill="#1c2230">Worldwide</text><text x="28" y="144" font-size="30" font-weight="800" fill="#ff7a45">delivery</text><text x="28" y="180" font-size="14" font-weight="400" fill="#555">Pay by invoice is available</text><rect x="28" y="248" width="156" height="44" rx="22" fill="#ff7a45"/><text x="106" y="276" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Visit store</text></g>
+<text x="28" y="308" font-size="11" font-weight="600" fill="#8a8a8a">vr-expert.com</text>
+<polygon class="shine" points="40,0 80,0 20,320 -20,320" fill="#ff7a45" opacity=".08"/>
+<rect x=".75" y=".75" width="318.5" height="318.5" rx="22" fill="none" stroke="#ffd4c0" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><style>text{font-family:'Segoe UI',Arial,sans-serif}
+.s{opacity:0;animation:show 9s linear infinite}
+.s0{opacity:1;animation-delay:-.5s}
+.s1{animation-delay:2.5s}
+.s2{animation-delay:5.5s}
+@keyframes show{0%{opacity:0;transform:translateX(24px)}4%,31%{opacity:1;transform:translateX(0)}33.3%,100%{opacity:0;transform:translateX(-24px)}}
+.shine{animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,50%{transform:translateX(-120px)}100%{transform:translateX(420px)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 1.5s ease-in-out infinite alternate}
+@keyframes grow{0%{transform:scaleY(.4)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.shine{display:none}}</style>
+<rect width="320" height="320" fill="#fff"/><circle cx="300" cy="20" r="110" fill="#fdecec"/>
+<text x="28" y="46" font-size="22" font-weight="800" fill="#e31b23">Bulwark <tspan fill="#1f1f1f" font-weight="600">Capital</tspan></text>
+<rect class="bar" style="animation-delay:0s" x="212" y="252" width="16" height="40" rx="4" fill="#fbd0d2"/><rect class="bar" style="animation-delay:0.2s" x="236" y="232" width="16" height="60" rx="4" fill="#f5999d"/><rect class="bar" style="animation-delay:0.4s" x="260" y="214" width="16" height="78" rx="4" fill="#ee5a60"/><rect class="bar" style="animation-delay:0.6s" x="284" y="196" width="16" height="96" rx="4" fill="#e31b23"/>
+<g class="s s0"><text x="28" y="108" font-size="30" font-weight="800" fill="#1f1f1f">Loan against</text><text x="28" y="144" font-size="30" font-weight="800" fill="#e31b23">mutual funds</text><text x="28" y="180" font-size="14" font-weight="400" fill="#555">Get money without selling your funds</text><rect x="28" y="248" width="156" height="44" rx="22" fill="#e31b23"/><text x="106" y="276" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Check eligibility</text></g><g class="s s1"><text x="28" y="108" font-size="30" font-weight="800" fill="#1f1f1f">Know in</text><text x="28" y="144" font-size="30" font-weight="800" fill="#e31b23">15 seconds</text><text x="28" y="180" font-size="14" font-weight="400" fill="#555">See if you are eligible, online</text><rect x="28" y="248" width="156" height="44" rx="22" fill="#e31b23"/><text x="106" y="276" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Check now</text></g><g class="s s2"><text x="28" y="108" font-size="30" font-weight="800" fill="#1f1f1f">Plan your</text><text x="28" y="144" font-size="30" font-weight="800" fill="#e31b23">loan amount</text><text x="28" y="180" font-size="14" font-weight="400" fill="#555">Try the LAMF calculator</text><rect x="28" y="248" width="156" height="44" rx="22" fill="#e31b23"/><text x="106" y="276" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Open calculator</text></g>
+<text x="28" y="308" font-size="11" font-weight="600" fill="#8a8a8a">bulwarkcapital.in</text>
+<polygon class="shine" points="40,0 80,0 20,320 -20,320" fill="#e31b23" opacity=".08"/>
+<rect x=".75" y=".75" width="318.5" height="318.5" rx="22" fill="none" stroke="#f6c5c7" stroke-width="1.5"/>
+</svg>

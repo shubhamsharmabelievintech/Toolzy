@@ -5,6 +5,7 @@ export const TOOLS = [
   { id: 'convert', name: 'Image Converter', icon: FiRepeat, tag: 'JPG · PNG · WebP', text: 'Change the format of many images in one go.', accepts: 'image' },
   { id: 'edit', name: 'Image Editor', icon: FiCrop, tag: 'Crop, resize, filter', text: 'Crop, rotate, flip, resize, adjust colours and add text.', accepts: 'image' },
   { id: 'pdf', name: 'PDF Toolkit', icon: FiFileText, tag: '4 tools in 1', text: 'Images to PDF, PDF to images, merge and extract pages.', accepts: 'pdf' },
+  { id: 'excel', name: 'Excel Converter', icon: FiRepeat, tag: 'XLS ↔ XLSX', text: 'Change old .xls files to .xlsx, or .xlsx to .xls.', accepts: 'excel' },
   { id: 'video', name: 'Video Compressor', icon: FiFilm, tag: 'Outputs MP4', text: 'Make videos small enough to share, without uploading them.', accepts: 'video' },
   { id: 'passport', name: 'Passport & Signature', icon: FiUser, tag: 'For online forms', text: 'Make a photo or signature in the exact pixels and KB a form asks for.', accepts: 'image' },
   { id: 'bgremove', name: 'Background Remover', icon: FiScissors, tag: 'AI on your device', text: 'Cut out the background of a portrait, or fill it with a colour.', accepts: 'image' },
@@ -38,7 +39,7 @@ export const TOOLS = [
 // The menu, home page and tool tabs are all built from these groups.
 const GROUPS = [
   ['image', 'Image', ['compress', 'convert', 'edit', 'bgremove']],
-  ['documents', 'PDF & Documents', ['pdf', 'invitation', 'biodata', 'passport', 'idcard']],
+  ['documents', 'PDF & Documents', ['pdf', 'excel', 'invitation', 'biodata', 'passport', 'idcard']],
   ['video', 'Video', ['video']],
   ['business', 'Business', ['invoice', 'certificate', 'qr']],
   ['calculators', 'Calculators', ['gst', 'emi', 'sip', 'age', 'percentage', 'discount', 'units']],
@@ -58,5 +59,6 @@ export function kindOf(file) {
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) return 'pdf'
   if (file.type.startsWith('video/') || /\.(mp4|mov|mkv|webm|avi)$/i.test(file.name)) return 'video'
   if (file.type.startsWith('image/')) return 'image'
+  if (/\.xlsx?$/i.test(file.name)) return 'excel'
   return null
 }

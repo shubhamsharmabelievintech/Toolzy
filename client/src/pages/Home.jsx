@@ -89,7 +89,7 @@ function SmartDrop({ onSend }) {
     const kinds = new Set(list.map(kindOf))
     if (kinds.size > 1 || kinds.has(null)) {
       setFiles([])
-      return setError('Drop one type of file at a time: images, PDFs or a video.')
+      return setError('Drop one type of file at a time: images, PDFs, Excel files or a video.')
     }
     setError('')
     setFiles(list)
@@ -101,7 +101,7 @@ function SmartDrop({ onSend }) {
   return (
     <div className="space-y-3 text-ink">
       <div className="rounded-[2rem] bg-white/15 p-2 shadow-2xl backdrop-blur">
-        <DropZone onFiles={take} accept="image/*,video/*,.pdf,.mkv" title="Smart Drop: add any file" hint="Images, PDFs or video. You can also paste an image with Ctrl+V." />
+        <DropZone onFiles={take} accept="image/*,video/*,.pdf,.mkv,.xls,.xlsx" title="Smart Drop: add any file" hint="Images, PDFs, Excel or video. You can also paste an image with Ctrl+V." />
       </div>
       <ErrorNote>{error}</ErrorNote>
       {kind && (

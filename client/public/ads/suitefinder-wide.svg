@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 90" width="970" height="90"><style>
+text{font-family:'Segoe UI',Arial,sans-serif}
+.s{opacity:0;animation:show 8s linear infinite}
+.s0{opacity:1}
+.s1{animation-delay:4s}
+@keyframes show{0%{opacity:0}6%,44%{opacity:1}50%,100%{opacity:0}}
+.shine{animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,50%{transform:translateX(-160px)}100%{transform:translateX(1100px)}}
+@media (prefers-reduced-motion:reduce){.s,.shine{animation:none}.shine{display:none}}
+</style>
+<rect width="970" height="90" fill="#1f7478"/><circle cx="930" cy="10" r="80" fill="#fff" opacity=".08"/><circle cx="54" cy="45" r="22" fill="none" stroke="#e7c677" stroke-width="3"/><path d="M42 58 Q70 50 52 44 Q36 38 66 30" fill="none" stroke="#e7c677" stroke-width="3" stroke-linecap="round"/><text x="88" y="54" font-size="26" font-weight="700" fill="#fff" text-anchor="start">SuiteFinder</text><g class="s s0"><text x="300" y="42" font-size="23" font-weight="800" fill="#fff" text-anchor="start">Find your dream salon</text><text x="300" y="68" font-size="14" font-weight="400" fill="#d5ecec" text-anchor="start">Search salon suites and chairs for rent near you</text></g><g class="s s1"><text x="300" y="42" font-size="23" font-weight="800" fill="#fff" text-anchor="start">Have suites or chairs for rent?</text><text x="300" y="68" font-size="14" font-weight="400" fill="#d5ecec" text-anchor="start">List them on SuiteFinder today</text></g><rect x="786" y="25" width="152" height="40" rx="20" fill="#e7c677"/><text x="862" y="50.4" font-size="15" font-weight="700" fill="#143f41" text-anchor="middle">Visit SuiteFinder</text>
+<polygon class="shine" points="40,0 90,0 40,90 -10,90" fill="#fff" opacity=".1"/>
+</svg>

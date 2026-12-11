@@ -30,7 +30,7 @@ export function About() {
         ))}
       </dl>
       <Block title="Our idea">Your computer and phone are powerful enough to handle everyday file work. So the tools run on your device, and your documents and photos stay private.</Block>
-      <Block title="What you get">An image compressor with exact size targets, an image converter, an image editor, a PDF toolkit, a video compressor, a passport photo and signature maker, a background remover, a QR code generator, a GST invoice maker, a certificate maker, a marriage biodata maker, an invitation card maker, an ID card print layout, everyday calculators and fitness calculators, all in one place.</Block>
+      <Block title="What you get">An image compressor with exact size targets, an image converter, an image editor, a PDF toolkit, an Excel converter, a video compressor, a passport photo and signature maker, a background remover, a QR code generator, a GST invoice maker, a certificate maker, a marriage biodata maker, an invitation card maker, an ID card print layout, everyday calculators and fitness calculators, all in one place.</Block>
       <Block title="What we promise">No forced signup, no watermark on your files, and honest messages when something is not supported.</Block>
       <section className="card">
         <h2 className="mb-4 text-xl font-extrabold">What we build</h2>

@@ -1,6 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { Footer, Header } from './components/Layout.jsx'
 import ToolActions from './components/ToolActions.jsx'
+import AdSlot, { StickyAd } from './components/AdSlot.jsx'
+import FloatingAd from './components/FloatingAd.jsx'
 import { addRecent, loadList, saveList, toggleFavourite } from './lib/finder.js'
 import Home from './pages/Home.jsx'
 import Contact from './pages/Contact.jsx'
@@ -11,6 +13,7 @@ import { CALCULATORS, FITNESS, TOOLS, TOOL_CATEGORIES, categoryOf } from './tool
 
 // The PDF and video libraries are large, so load them only when needed.
 const PdfTools = lazy(() => import('./tools/PdfTools.jsx'))
+const ExcelConverter = lazy(() => import('./tools/ExcelConverter.jsx'))
 const VideoCompressor = lazy(() => import('./tools/VideoCompressor.jsx'))
 const PassportMaker = lazy(() => import('./tools/PassportMaker.jsx'))
 const BackgroundRemover = lazy(() => import('./tools/BackgroundRemover.jsx'))
@@ -29,6 +32,7 @@ const VIEWS = {
   edit: ImageEditor,
   pdf: PdfTools,
   video: VideoCompressor,
+  excel: ExcelConverter,
   passport: PassportMaker,
   bgremove: BackgroundRemover,
   qr: QrGenerator,
@@ -96,7 +100,14 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header route={route} />
+      {/* A big ad on a full-width band, except above a tool. */}
+      {!tool && (
+        <div className="mt-3 border-y border-line bg-linear-to-r from-accent/35 via-accent/10 to-accent/35 px-4 py-4">
+          <AdSlot id="billboard" />
+        </div>
+      )}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4">
+        {tool && <AdSlot id="header" className="mt-4" />}
         {!tool && (Page ? <Page /> : <Home onSend={send} favourites={favourites} recent={recent} onClearRecent={() => setRecent([])} />)}
         {tool && (
           <div className="pt-10">
@@ -132,6 +143,8 @@ export default function App() {
         })}
       </main>
       <Footer />
+      <StickyAd id="footer" />
+      <FloatingAd />
     </div>
   )
 }
